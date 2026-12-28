@@ -1,0 +1,36 @@
+/* Name and text sit side by side, and stack when there isn't room for both. */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-m) var(--space-l);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-m) var(--space-l);
+}
+
+.intro-name {
+  flex: 1.4 1 20rem;
+  margin: 0;
+  font-size: var(--text-display);
+  /* Tight, but with room for the tail of the g above the d. */
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.intro-text {
+  flex: 1 1 18rem;
+}
+
+.intro-text p {
+  margin: 0;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}

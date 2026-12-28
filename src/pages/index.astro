@@ -2,15 +2,18 @@
 import AboutMe from '../components/AboutMe.astro';
 import Contact from '../components/Contact.astro';
 import Experience from '../components/Experience.astro';
-import Header from '../components/Header.astro';
+import Intro from '../components/Intro.astro';
+import { profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const name = `${profile.firstName} ${profile.lastName}`;
 ---
 
 <BaseLayout
-  title="Miguel Vidigal"
-  description="Personal website of Miguel Vidigal, software engineer."
+  title={`${name}, ${profile.jobTitle}`}
+  description={`Personal website of ${name}, ${profile.jobTitle}.`}
 >
-  <Header />
+  <Intro />
   <main>
     <AboutMe />
     <Experience />
