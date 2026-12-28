@@ -1,0 +1,16 @@
+---
+import AboutMe from '../components/AboutMe.astro';
+import Contact from '../components/Contact.astro';
+import Experience from '../components/Experience.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Miguel Vidigal" description="Personal website of Miguel Vidigal, software engineer.">
+  <Header />
+  <main>
+    <AboutMe />
+    <Experience />
+    <Contact />
+  </main>
+</BaseLayout>
