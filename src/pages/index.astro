@@ -1,7 +1,7 @@
 ---
 import About from '../components/About.astro';
-import Contact from '../components/Contact.astro';
 import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
 import Skills from '../components/Skills.astro';
 import { profile } from '../data/profile';
@@ -19,6 +19,6 @@ const name = `${profile.firstName} ${profile.lastName}`;
     <Experience />
     <Skills />
     <About />
-    <Contact />
   </main>
+  <Footer />
 </BaseLayout>
