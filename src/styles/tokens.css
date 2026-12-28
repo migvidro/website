@@ -1,0 +1,33 @@
+/*
+  Design tokens: the colours, sizes and spacing shared by the whole site.
+  Components use these names instead of raw values, so a change here applies everywhere.
+*/
+:root {
+  /* Colours */
+  --color-ground: #122a3a;
+  --color-surface: #1a3648;
+  --color-contour: #2f5266;
+  --color-text: #e6eff3;
+  --color-text-muted: #a9c0cc;
+  --color-accent: #ffc46b;
+
+  /* Type */
+  --font-body: 'Overpass Variable', system-ui, sans-serif;
+  --text-body: 1.125rem;
+  --text-lead: 1.3rem;
+  --text-heading: 2.5rem;
+  /* Grows with the window, between a minimum and a maximum size. */
+  --text-display: clamp(3.5rem, 8.4vw, 6.75rem);
+
+  /* Spacing */
+  --space-s: 0.75rem;
+  --space-m: 1.5rem;
+  --space-l: 3rem;
+  --space-xl: 5.5rem;
+
+  /* Widths: the page, and a comfortable line of text */
+  --width-page: 77rem;
+  --width-text: 64ch;
+
+  --radius: 6px;
+}

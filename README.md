@@ -35,5 +35,5 @@ src/
   data/          Site content, such as work experience
   layouts/       The HTML shell shared by pages
   pages/         Routes
-  styles/        Stylesheets
+  styles/        Stylesheets. Colours, type and spacing live in tokens.css
 ```
