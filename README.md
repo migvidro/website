@@ -15,12 +15,16 @@ The site runs at <http://localhost:4321>.
 
 ## Scripts
 
-| Command           | What it does                              |
-| ----------------- | ----------------------------------------- |
-| `npm run dev`     | Starts the development server             |
-| `npm run check`   | Type-checks the project                   |
-| `npm run build`   | Builds the production site into `dist/`   |
-| `npm run preview` | Serves the production build locally       |
+| Command           | What it does                            |
+| ----------------- | --------------------------------------- |
+| `npm run dev`     | Starts the development server           |
+| `npm run check`   | Type-checks the project                 |
+| `npm run lint`    | Looks for likely mistakes with ESLint   |
+| `npm run format`  | Formats the code with Prettier          |
+| `npm run build`   | Builds the production site into `dist/` |
+| `npm run preview` | Serves the production build locally     |
+
+Formatting, linting, types and the build are checked on every pull request.
 
 ## Project structure
 
