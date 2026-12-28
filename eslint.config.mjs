@@ -10,6 +10,11 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
+  // Scripts run in Node.js, which provides these names.
+  {
+    files: ['scripts/**'],
+    languageOptions: { globals: { process: 'readonly', console: 'readonly' } },
+  },
   // Accessibility rules, such as requiring names on icon links.
   astro.configs['jsx-a11y-recommended'],
 );

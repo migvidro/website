@@ -1,0 +1,81 @@
+---
+// The CV as a web page. scripts/build-cv.ts prints it to the PDF that visitors download.
+import { education, spokenLanguages } from '../data/education';
+import { jobs } from '../data/jobs';
+import { profile } from '../data/profile';
+import { skillGroups } from '../data/skills';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/cv.css';
+
+const { fullName, jobTitle, location, links, careerStart } = profile;
+// A year instead of a count, so a CV someone saved doesn't become wrong with time.
+const startYear = careerStart.slice(0, 4);
+---
+
+<BaseLayout title={`${fullName}, CV`} description={`CV of ${fullName}, ${jobTitle}.`} hidden>
+  <main class="cv">
+    <header>
+      <h1>{fullName}</h1>
+      <p class="cv-title">{jobTitle}</p>
+      <p>{location}</p>
+      <p class="cv-links">
+        <a href={links.linkedin}>LinkedIn</a>
+        <a href={links.github}>GitHub</a>
+      </p>
+    </header>
+
+    <p>
+      Software engineer working mostly on the backend since {startYear}, with Python, Java, Node.js
+      and AWS. Experienced in microservices, event-driven architecture and CI/CD automation.
+    </p>
+
+    <section>
+      <h2>Experience</h2>
+      {jobs.map((job) => (
+        <article>
+          <h3>
+            {job.role}, {job.company}
+          </h3>
+          <p class="cv-dates">
+            {job.startYear} to {job.endYear ?? 'now'}
+          </p>
+          <p>{job.description}</p>
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl>
+        {skillGroups.map((group) => (
+          <div>
+            <dt>{group.name}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul>
+        {education.map((item) => (
+          <li>
+            <strong>{item.title}</strong>, {item.place}, {item.year}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Spoken languages</h2>
+      <ul>
+        {spokenLanguages.map((language) => (
+          <li>
+            <strong>{language.name}</strong>: {language.level}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
