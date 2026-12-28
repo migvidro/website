@@ -20,11 +20,12 @@ The site runs at <http://localhost:4321>.
 | `npm run dev`     | Starts the development server           |
 | `npm run check`   | Type-checks the project                 |
 | `npm run lint`    | Looks for likely mistakes with ESLint   |
+| `npm test`        | Runs the unit tests                     |
 | `npm run format`  | Formats the code with Prettier          |
 | `npm run build`   | Builds the production site into `dist/` |
 | `npm run preview` | Serves the production build locally     |
 
-Formatting, linting, types and the build are checked on every pull request.
+Formatting, linting, types, tests and the build are checked on every pull request.
 
 ## Project structure
 
@@ -33,6 +34,7 @@ public/          Static files, served as they are
 src/
   components/    One component per page section
   data/          Site content, such as work experience
+  lib/           Small helper functions and their tests
   layouts/       The HTML shell shared by pages
   pages/         Routes
   styles/        Stylesheets. Colours, type and spacing live in tokens.css
