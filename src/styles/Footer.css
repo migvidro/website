@@ -1,0 +1,30 @@
+.footer {
+  margin-top: var(--space-l);
+  border-top: 2px solid var(--color-contour);
+}
+
+/* Text on the left and button on the right. The button moves below when space runs out. */
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m) var(--space-l);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-l) var(--space-m);
+}
+
+.footer-text {
+  flex: 1 1 19rem;
+}
+
+.footer h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.footer p {
+  max-width: 48ch;
+  margin: var(--space-s) 0 0;
+}

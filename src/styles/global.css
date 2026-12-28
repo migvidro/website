@@ -51,7 +51,7 @@ a:hover {
   outline-offset: 3px;
 }
 
-/* Links that look like buttons. Used in the intro, and later in the footer. */
+/* Links that look like buttons. Used in the intro and the footer. */
 .button {
   display: inline-flex;
   align-items: center;
