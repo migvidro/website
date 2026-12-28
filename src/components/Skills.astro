@@ -1,0 +1,16 @@
+---
+import { skillGroups } from '../data/skills';
+import '../styles/Skills.css';
+import Section from './Section.astro';
+---
+
+<Section id="skills" title="What I work with">
+  <dl class="skills">
+    {skillGroups.map((group) => (
+      <div class="skill-group">
+        <dt>{group.name}</dt>
+        <dd>{group.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>

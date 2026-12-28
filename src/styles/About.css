@@ -1,0 +1,9 @@
+.about {
+  display: grid;
+  gap: var(--space-m);
+  font-size: 1.2rem;
+}
+
+.about p {
+  margin: 0;
+}
