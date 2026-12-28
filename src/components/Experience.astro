@@ -1,20 +1,84 @@
 ---
 import { jobs } from '../data/jobs';
+import { hills, mapSize, nextPath, stops, trailPath } from '../data/trail';
+import { contourPath } from '../lib/contours';
 import '../styles/Experience.css';
+
+// 12 contour lines, evenly spaced in height.
+const levels = Array.from({ length: 12 }, (_, i) => 0.12 + i * 0.085);
+const contours = levels.map((level) => contourPath(hills, mapSize, level)).join('');
+
+const viewBox = `0 0 ${mapSize.width} ${mapSize.height}`;
+
+// Percentages keep the stops on the trail at any map size.
+const stopsOnMap = jobs.map((job) => ({
+  ...job,
+  left: `${(stops[job.id].x / mapSize.width) * 100}%`,
+  top: `${(stops[job.id].y / mapSize.height) * 100}%`,
+}));
+
+// The current job starts out selected.
+const [current] = stopsOnMap;
 ---
 
-<section id="experience" class="experience-section">
-  <h2>Experience</h2>
-  <div class="timeline">
-    {jobs.map((job, index) => (
-      <div class={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}>
-        <div class="timeline-content">
-          <h3>{job.title}</h3>
-          <h4>{job.company}</h4>
-          <p class="duration">{job.duration}</p>
-          <p>{job.description}</p>
-        </div>
-      </div>
+<section
+  class="experience"
+  aria-labelledby="experience-title"
+  style={`--light-x: ${current.left}; --light-y: ${current.top}`}
+>
+  <div class="map">
+    <!-- The same contour lines twice: dim everywhere, and bright only where the light falls. -->
+    <svg class="map-layer map-dim" {viewBox} preserveAspectRatio="none" aria-hidden="true">
+      <path id="contours" d={contours}></path>
+    </svg>
+    <svg class="map-layer map-lit" {viewBox} preserveAspectRatio="none" aria-hidden="true">
+      <use href="#contours"></use>
+    </svg>
+    <svg class="map-layer map-trail" {viewBox} preserveAspectRatio="none" aria-hidden="true">
+      <path d={trailPath}></path>
+      <path class="map-next" d={nextPath}></path>
+    </svg>
+    {stopsOnMap.map((job) => (
+      <button
+        type="button"
+        class="stop"
+        data-job={job.id}
+        aria-pressed={job === current ? 'true' : 'false'}
+        aria-label={`${job.startYear}, ${job.company}`}
+        style={`left: ${job.left}; top: ${job.top}`}
+      >
+        {job.startYear}
+      </button>
     ))}
   </div>
+
+  <div class="jobs">
+    <h2 id="experience-title">Where I’ve worked</h2>
+    <ol>
+      {stopsOnMap.map((job) => (
+        <li class="job">
+          <h3>
+            <button
+              type="button"
+              class="job-name"
+              data-job={job.id}
+              aria-pressed={job === current ? 'true' : 'false'}
+            >
+              {job.company}
+            </button>
+          </h3>
+          <p class="job-role">
+            {job.role}, {job.startYear} to {job.endYear ?? 'now'}
+          </p>
+          <p class="job-description">{job.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>
+
+<script>
+  import { setUpTrailMap } from '../lib/trail-map';
+
+  setUpTrailMap(document.querySelector<HTMLElement>('.experience')!);
+</script>
