@@ -1,0 +1,20 @@
+---
+import { jobs } from '../data/jobs';
+import '../styles/Experience.css';
+---
+
+<section id="experience" class="experience-section">
+  <h2>Experience</h2>
+  <div class="timeline">
+    {jobs.map((job, index) => (
+      <div class={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}>
+        <div class="timeline-content">
+          <h3>{job.title}</h3>
+          <h4>{job.company}</h4>
+          <p class="duration">{job.duration}</p>
+          <p>{job.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
