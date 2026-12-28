@@ -1,71 +1,169 @@
-.experience-section {
-  padding: 50px;
-  text-align: center;
+/*
+  The position of the light on the map. Registering these as percentages lets the browser
+  animate them, so the light glides from one stop to the next.
+*/
+@property --light-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
 }
 
-.experience-section h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
+@property --light-y {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
 }
 
-.timeline {
+/* Map and jobs sit side by side, and stack when there isn't room for both. */
+.experience {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience {
+    transition:
+      --light-x 0.6s ease-in-out,
+      --light-y 0.6s ease-in-out;
+  }
+}
+
+/* Map */
+
+.map {
   position: relative;
-  max-width: 1200px;
-  margin: 0 auto;
+  flex: 1 1 21rem;
+  min-height: 37.5rem;
+  overflow: hidden;
+  /* Fades the map out at the top, bottom and right, so it has no hard edges. */
+  mask-image:
+    linear-gradient(to bottom, transparent, black 10%, black 94%, transparent),
+    linear-gradient(to right, black 80%, transparent);
+  mask-composite: intersect;
 }
 
-.timeline-item {
-  padding: 20px;
-  position: relative;
-  width: 50%;
-}
-
-.timeline-item.left {
-  left: 0;
-  text-align: right;
-}
-
-.timeline-item.right {
-  left: 50%;
-  text-align: left;
-}
-
-.timeline-item::after {
-  content: '';
+/* The layers are stacked on top of each other and fill the map. */
+.map-layer {
   position: absolute;
-  width: 6px;
-  background-color: var(--color-accent);
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
 }
 
-.timeline-item.left::after {
-  right: -3px;
+/* Keeps lines the same thickness when the drawing is stretched. */
+.map-layer path {
+  vector-effect: non-scaling-stroke;
 }
 
-.timeline-item.right::after {
-  left: -3px;
+.map-dim {
+  stroke: var(--color-contour);
+  stroke-width: 1;
 }
 
-.timeline-content {
-  padding: 20px;
-  background-color: var(--color-surface);
-  border-radius: 6px;
+/* The mask hides everything outside a soft circle around the selected stop. */
+.map-lit {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  mask-image: radial-gradient(
+    circle 16rem at var(--light-x) var(--light-y),
+    black 25%,
+    transparent 100%
+  );
 }
 
-.timeline-content h3,
-.timeline-content h4 {
+.map-trail {
+  stroke: var(--color-text);
+  stroke-width: 3;
+}
+
+.map-next {
+  stroke-dasharray: 3 9;
+}
+
+.stop {
+  position: absolute;
+  min-width: 4.1rem;
+  min-height: 2.75rem;
+  /* As with links that look like buttons, the top padding centres the text. */
+  padding: 0.2em 0.5rem 0;
+  border: 3px solid var(--color-text);
+  border-radius: 2rem;
+  background: var(--color-ground);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  /* Centres the button on its point, instead of starting there. */
+  transform: translate(-50%, -50%);
+}
+
+.stop:hover {
+  border-color: var(--color-accent);
+}
+
+.stop[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-ground);
+}
+
+/* Jobs */
+
+.jobs {
+  flex: 1.15 1 21rem;
+  padding: var(--space-l) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.jobs h2 {
+  margin: 0 0 var(--space-m);
+  font-size: var(--text-heading);
+}
+
+.jobs ol {
+  display: grid;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job {
+  color: var(--color-text-muted);
+}
+
+/* The selected job is the one whose name is pressed. */
+.job:has([aria-pressed='true']) {
+  color: var(--color-text);
+}
+
+.job h3,
+.job p {
   margin: 0;
 }
 
-.timeline-content .duration {
-  font-weight: bold;
-  color: var(--color-text);
-  margin-bottom: 10px;
+.job h3 {
+  font-size: 1.5rem;
 }
 
-.timeline-content p {
-  color: var(--color-text-muted);
+.job-name {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.job-name:hover,
+.job-name[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+.job .job-description {
+  max-width: var(--width-text);
+  margin-top: 0.5rem;
 }

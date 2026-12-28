@@ -1,37 +1,49 @@
 export interface Job {
-  title: string;
+  /** Connects a job in the list to its stop on the map. */
+  id: string;
   company: string;
-  duration: string;
+  role: string;
+  startYear: number;
+  /** Leave out for the current job. */
+  endYear?: number;
   description: string;
 }
 
+// Newest first. Each job also needs a stop in trail.ts.
 export const jobs: Job[] = [
   {
-    title: 'Junior Backend Developer',
+    id: 'syngenta',
     company: 'Syngenta Digital',
-    duration: 'Jun 2022 - Present',
+    role: 'Software Engineer',
+    startYear: 2022,
     description:
-      'Developed various web applications using React and Node.js. Worked on scaling services and improving performance.',
+      'Python and Java microservices for a farm management platform. I connected vehicle-routing algorithms to Kafka so farm managers spend less time on field rounds, and built predictive features that helped improve product application efficiency by 25%.',
   },
   {
-    title: 'Fullstack Developer',
+    id: 'stars',
     company: 'Stars Poker Club',
-    duration: 'May 2021 - Jun 2022',
+    role: 'Backend Developer',
+    startYear: 2021,
+    endYear: 2022,
     description:
-      'Built responsive UIs using React and TypeScript. Implemented user-friendly designs and optimized frontend performance.',
+      'Automated chip deliveries and withdrawals in Python, cutting operations response time by 80%. Built a Node.js service around WhatsApp Web and mentored interns.',
   },
   {
-    title: 'Trainee Software Developer',
+    id: 'teknisa',
     company: 'Teknisa',
-    duration: 'Sep 2020 - May 2021',
+    role: 'Software Developer',
+    startYear: 2020,
+    endYear: 2021,
     description:
-      'Worked with HTML, CSS, and JavaScript to build client websites. Gained experience in full-stack development using Node.js.',
+      'Fiscal and inventory features for ERP systems, and some of the first production features on a new Angular and PHP framework.',
   },
   {
-    title: 'Software Development Intern',
+    id: 'teknisa-intern',
     company: 'Teknisa',
-    duration: 'Feb 2019 - Mar 2020',
+    role: 'Software Engineering Intern',
+    startYear: 2019,
+    endYear: 2020,
     description:
-      'Worked with HTML, CSS, and JavaScript to build client websites. Gained experience in full-stack development using Node.js.',
+      'Internal tools for other developers: Git workflow automation, CI/CD pipelines and sprint management.',
   },
 ];
