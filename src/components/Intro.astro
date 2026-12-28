@@ -1,0 +1,39 @@
+---
+import { profile } from '../data/profile';
+import { fullYearsSince } from '../lib/years';
+import '../styles/Intro.css';
+---
+
+<header class="intro">
+  <h1 class="intro-name">
+    {profile.firstName}
+    <br />
+    {profile.lastName}
+  </h1>
+  <div class="intro-text">
+    <p>
+      I’m a software engineer in Brazil. I’ve spent{' '}
+      <span data-years-since={profile.careerStart}>{fullYearsSince(profile.careerStart)}</span>{' '}
+      years working mostly on the backend, and these days I build services for a farm management
+      platform.
+    </p>
+    <div class="intro-links">
+      <a class="button button-primary" href={profile.links.linkedin}>
+        LinkedIn
+      </a>
+      <a class="button" href={profile.links.github}>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // The number above is written when the site is built. This recalculates it in the
+  // visitor's browser, so it stays right even if the site isn't rebuilt for a while.
+  import { fullYearsSince } from '../lib/years';
+
+  document.querySelectorAll<HTMLElement>('[data-years-since]').forEach((element) => {
+    element.textContent = String(fullYearsSince(element.dataset.yearsSince!));
+  });
+</script>

@@ -1,5 +1,6 @@
 ---
 // Icons: Font Awesome Free (CC BY 4.0), https://fontawesome.com/license/free
+import { profile } from '../data/profile';
 import '../styles/Contact.css';
 ---
 
@@ -8,7 +9,7 @@ import '../styles/Contact.css';
   <p>I'd love to connect! Feel free to follow me or reach out via any of the platforms below:</p>
   <div class="social-links">
     <a
-      href="https://www.linkedin.com/in/miguel-vidigal-rodrigues-908a9216b/"
+      href={profile.links.linkedin}
       target="_blank"
       rel="noopener noreferrer"
       class="social-link"
@@ -19,7 +20,7 @@ import '../styles/Contact.css';
       </svg>
     </a>
     <a
-      href="https://github.com/migvidro"
+      href={profile.links.github}
       target="_blank"
       rel="noopener noreferrer"
       class="social-link"

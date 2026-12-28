@@ -50,3 +50,30 @@ a:hover {
   outline: 3px solid var(--color-text);
   outline-offset: 3px;
 }
+
+/* Links that look like buttons. Used in the intro, and later in the footer. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  /* Overpass sits a little high on the line, so the top padding centres it. */
+  padding: 0.25em var(--space-m) 0;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: var(--color-ground);
+}
+
+.button:hover {
+  border-color: var(--color-text);
+}
+
+.button-primary:hover {
+  background: var(--color-text);
+  color: var(--color-ground);
+}
