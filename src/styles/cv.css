@@ -1,0 +1,94 @@
+/* The CV is made for paper: dark text on white, and sizes in points and millimetres. */
+@page {
+  size: A4;
+  margin: 16mm 18mm;
+}
+
+body:has(.cv) {
+  background: white;
+  color: #14242e;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+.cv {
+  max-width: 174mm;
+  margin: 0 auto;
+}
+
+/* On paper, @page sets the margins. On screen, this does. */
+@media screen {
+  .cv {
+    padding: 16mm 6mm;
+  }
+}
+
+.cv p,
+.cv ul,
+.cv dl,
+.cv dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv h1 {
+  margin: 0;
+  font-size: 25pt;
+}
+
+.cv h2 {
+  margin: 0 0 2.5mm;
+  padding-bottom: 1mm;
+  border-bottom: 1.5pt solid #14242e;
+  font-size: 13pt;
+}
+
+.cv h3 {
+  margin: 0;
+  font-size: 11.5pt;
+}
+
+.cv a {
+  color: #14506b;
+}
+
+.cv header {
+  margin-bottom: 5mm;
+}
+
+.cv .cv-title {
+  margin-top: 1mm;
+  font-size: 14pt;
+}
+
+.cv-links {
+  display: flex;
+  gap: 5mm;
+}
+
+.cv section {
+  margin-top: 6mm;
+}
+
+.cv article {
+  /* Keeps a job from being split between two pages. */
+  break-inside: avoid;
+}
+
+.cv article + article {
+  margin-top: 3.5mm;
+}
+
+.cv .cv-dates {
+  color: #4a5f6b;
+}
+
+.cv dl div {
+  display: flex;
+}
+
+.cv dt {
+  flex: 0 0 32mm;
+  font-weight: 700;
+}

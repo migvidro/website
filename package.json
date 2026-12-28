@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --test"
+    "test": "node --test",
+    "cv": "node scripts/build-cv.ts"
   },
   "dependencies": {
     "@fontsource-variable/overpass": "^6.0.1",

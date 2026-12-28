@@ -11,6 +11,7 @@
 - [ ] `npm run check`
 - [ ] `npm test`
 - [ ] `npm run build`
+- [ ] `npm run cv`
 
 ## Screenshots
 

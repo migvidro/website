@@ -32,3 +32,6 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+      # Uses the Chrome that comes with GitHub's machines.
+      - name: CV
+        run: npm run cv

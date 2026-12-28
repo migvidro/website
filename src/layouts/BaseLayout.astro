@@ -4,9 +4,11 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Asks search engines not to list the page. */
+  hidden?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, hidden = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,6 +20,7 @@ const { title, description } = Astro.props;
     <!-- Colours the browser bar on phones. Matches --color-ground in tokens.css. -->
     <meta name="theme-color" content="#122a3a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {hidden && <meta name="robots" content="noindex" />}
     <title>{title}</title>
   </head>
   <body>
