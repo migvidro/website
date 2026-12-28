@@ -1,7 +1,6 @@
 .header {
-  background-color: #f8f9fa;
   padding: 10px 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 2px solid var(--color-contour);
 }
 
 .nav {
@@ -17,11 +16,11 @@
 
 .nav-item a {
   font-size: 1.1rem;
-  color: #333;
+  color: var(--color-text);
   font-weight: bold;
   text-decoration: none;
 }
 
 .nav-item a:hover {
-  color: #007bff;
+  color: var(--color-accent);
 }

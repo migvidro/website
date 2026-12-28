@@ -1,7 +1,5 @@
-/* src/components/ContactMe.css */
 .contact-me {
   padding: 50px;
-  background-color: #eaeaea;
   text-align: center;
 }
 
@@ -22,10 +20,10 @@
 }
 
 .social-link {
-  color: #333;
+  color: var(--color-accent);
   transition: color 0.3s;
 }
 
 .social-link:hover {
-  color: #007bff; /* Customize for hover effect */
+  color: var(--color-text);
 }
